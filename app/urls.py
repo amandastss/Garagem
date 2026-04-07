@@ -12,11 +12,14 @@ from rest_framework_simplejwt.views import (
     TokenVerifyView,
 )
 
-from core.views import UserRegistrationView, UserViewSet
+from core.views import AcessorioViewSet, CorViewSet, ModeloViewSet, UserRegistrationView, UserViewSet, VeiculoViewSet
 
 router = DefaultRouter()
-
 router.register(r'usuarios', UserViewSet, basename='usuarios')
+router.register(r'acessorios', AcessorioViewSet)
+router.register(r'cores', CorViewSet)
+router.register(r'modelos', ModeloViewSet)
+router.register(r'veiculos', VeiculoViewSet)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
